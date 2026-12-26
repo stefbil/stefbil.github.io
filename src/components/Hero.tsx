@@ -1,5 +1,6 @@
 import { MapPin, ArrowDown } from "lucide-react";
 import { motion } from "framer-motion";
+import SoundField from "./SoundField";
 import { socialLinks, linkTarget } from "@/data/socials";
 
 const Hero = () => {
@@ -33,6 +34,9 @@ const Hero = () => {
         }}
       />
       
+      {/* Sound field that responds to the pointer */}
+      <SoundField />
+
       {/* Audio Waveform Decoration */}
       <div className="absolute left-8 top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-1">
         {[...Array(12)].map((_, i) => (

@@ -8,7 +8,6 @@ const experiences = [
     period: "Sep 2026 – Present",
     description: [
       "Researching how an AI audio assistant can translate natural-language listening requests into loudspeaker settings",
-      "Presented internally on spatial audio listening experiences through loudspeaker engineering",
     ],
     type: "primary",
   },
