@@ -1,29 +1,29 @@
-import { GraduationCap, Music, Code, Brain } from "lucide-react";
+import { BookOpen, Brain, Music, Speaker } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
 
 const highlights = [
   {
-    icon: GraduationCap,
-    title: "MSc Sound and Music Computing",
-    description: "Aalborg University Copenhagen · Thesis at Bang & Olufsen",
+    icon: Speaker,
+    title: "Thesis at Bang & Olufsen",
+    description: "AI department · natural-language control of loudspeakers",
     color: "text-primary",
   },
   {
-    icon: Code,
-    title: "M.Eng Graduate",
-    description: "Electrical & Computer Engineering, Aristotle University of Thessaloniki",
+    icon: BookOpen,
+    title: "Published Research",
+    description: "Papers at SMC, DAFx and AES, and a talk at GTA, all in 2026",
     color: "text-accent",
   },
   {
     icon: Brain,
-    title: "ML/AI Experience",
-    description: "Computer Vision & NLP, CERTH Research",
+    title: "Applied ML",
+    description: "Vision-language models for the Horizon Europe project VOXReality at CERTH",
     color: "text-primary",
   },
   {
     icon: Music,
     title: "10M+ Streams",
-    description: "Independent artist with 10K+ monthly listeners",
+    description: "Artist and producer as Canonblade, featured in Geometry Dash",
     color: "text-accent",
   },
 ];
@@ -42,24 +42,22 @@ const About = () => {
           <ScrollReveal delay={0.1} direction="left">
             <div className="space-y-6">
               <p className="text-lg text-muted-foreground leading-relaxed">
-                I'm an MSc Student in Sound and Music Computing with a unique blend of expertise 
-                spanning 
-                <span className="text-foreground font-medium"> Machine Learning</span>,
-                <span className="text-foreground font-medium"> Digital Signal Processing</span>,
-                <span className="text-foreground font-medium"> Spatial Audio </span> 
-                and 
-                <span className="text-foreground font-medium"> Sound Engineering</span>.
+                I'm an audio engineer and researcher working across <span className="text-foreground font-medium">machine learning</span>,{" "}
+                <span className="text-foreground font-medium">digital signal processing</span>,{" "}
+                <span className="text-foreground font-medium">spatial audio</span> and{" "}
+                <span className="text-foreground font-medium">music perception</span>. I'm in the second year of
+                my MSc in Sound and Music Computing at Aalborg University Copenhagen, and a member of its Sound and
+                Music Computing research group.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                With a Master of Engineering degree from Aristotle University of Thessaloniki, 
-                I've developed automated data pipelines, deployed ML models for computer vision 
-                applications, and engineered real-time audio software using DSP algorithms.
+                My master's thesis, in the AI department at Bang & Olufsen, looks at how an AI assistant can turn
+                natural-language listening requests into loudspeaker settings. I have also published on auditory
+                distance rendering, adaptive de-essing and perceived tension in electronic dance music.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                As the independent artist <span className="text-primary font-medium">Canonblade</span>, 
-                I've achieved over 10 million streams across platforms, combining technical precision 
-                with creative expression. I'm passionate about applying engineering rigor to 
-                challenging data-driven and signal-processing projects.
+                Before Copenhagen I studied Electrical and Computer Engineering at the Aristotle University of
+                Thessaloniki and worked as a machine learning engineer at CERTH. I also write and produce music as{" "}
+                <span className="text-primary font-medium">Canonblade</span>, with over 10 million streams.
               </p>
             </div>
           </ScrollReveal>

@@ -127,13 +127,13 @@ const AllProjects = () => {
           <ScrollReveal>
             <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 border border-primary/20 rounded-full text-primary text-xs font-mono mb-4">
               <FolderGit2 size={14} />
-              <span>Project Archive & Showcase</span>
+              <span>Project Archive</span>
             </div>
             <h1 className="text-4xl md:text-6xl font-mono font-bold mb-4">
               All <span className="gradient-text">Projects</span>
             </h1>
             <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto mb-10">
-              A comprehensive showcase of engineering projects, audio algorithms, DSP tools, and machine learning pipelines.
+              Audio plugins, DSP and perception research, machine learning tools and data projects.
             </p>
           </ScrollReveal>
 

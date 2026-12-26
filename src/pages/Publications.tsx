@@ -1,57 +1,10 @@
-import { BookOpen, ExternalLink, FileText, ArrowLeft, CalendarDays } from "lucide-react";
+import { BookOpen, ExternalLink, Github, FileText, ArrowLeft, CalendarDays } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 import Footer from "@/components/Footer";
-
-type Publication = {
-  title: string;
-  venue: string;
-  year: string;
-  abstract: string;
-  tags: string[];
-  doiUrl?: string;
-  pdfUrl?: string;
-  sourceUrl?: string;
-  featured?: boolean;
-};
-
-const publications: Publication[] = [
-  {
-    title: "A Computational Model for Predicting Perceived Tension in Electronic Dance Music Buildups",
-    venue: "SMC26, Zagreb · with Sofia Dahl",
-    year: "2026",
-    abstract: "A computational model of perceived tension in EDM build-ups, grounded in the Gestalt principles of pitch proximity, timbral similarity and temporal proximity. A composite Tension Index is derived from pitch, timbre and temporal-density features. In a continuous-rating study, 14 listeners rated twelve excerpts spanning breakdown, build-up and drop; accounting for a 2 s response lag, the model correlated with listener ratings at mean r = .57 (95% CI [.51, .62]), with high inter-rater reliability (ICC .85–.95).",
-    tags: ["Music Perception", "MIR", "Listening Study"],
-    sourceUrl: "https://github.com/stefbil/tensionmodel",
-  },
-  {
-    title: "EDM Break Routines: Grouping Percept and Action Tendency",
-    venue: "GTA 2026, Berlin \u00b7 Abstract & talk \u00b7 with Sofia Dahl",
-    year: "2026",
-    abstract: "How EDM break routines (breakdown, build-up and drop) shape dancers' action tendencies through changes in timbre, loudness and rhythmic density. We present a model of musical tension built on Gestalt grouping principles, validated against listeners' continuous tension ratings and compared with motion data from earlier studies. Presented at the 24th Scientific Conference of the Society for Gestalt Theory and its Applications.",
-    tags: ["Music Perception", "Gestalt", "Embodiment"],
-    sourceUrl: "https://www.gta-conferences.net/",
-  },
-  {
-    title: "Intelligent Adaptive De-Essing with Automatic Sibilance Tracking",
-    venue: "AES 160th Convention, Copenhagen · Express Paper 10268",
-    year: "2026",
-    abstract: "A real-time adaptive de-esser, built in JUCE, that automatically detects and suppresses sibilant frequencies. A derivative-based frequency tracker estimates a spectral-centroid-like statistic without the cost of an FFT, combined with dual-path envelope detection and relative threshold logic to separate sibilance from the wideband signal. A dynamic harmonic exciter restores high-frequency presence between sibilant events. Across three vocal files, adaptive tracking improved attenuation-frequency alignment over static processing by 99.58 Hz on average.",
-    tags: ["Audio Research", "DSP", "Real-time Audio"],
-    sourceUrl: "https://aes.org/publications/elibrary-page/?id=23182",
-  },
-  {
-    title: "A Perceptually Inspired Single Parameter Auditory Distance Renderer for Music Production",
-    venue: "DAFx26, MIT, Cambridge MA · Demo paper",
-    year: "2026",
-    abstract: "A real-time VST3 plugin that derives five correlated auditory distance cues from a single control and keeps them mutually coherent by construction, grounded in the psychoacoustics of distance perception. In a headphone listening test with 18 participants, the coupled renderer roughly halved distance placement error compared with an uncoupled manual mix and was unanimously preferred on composite spatial quality.",
-    tags: ["Spatial Audio", "Psychoacoustics", "DSP"],
-    sourceUrl: "https://www.dafx.de/paper-archive/details/BPzlG_JAe0g9WudN6kkbng",
-    pdfUrl: "https://www.dafx.de/paper-archive/2026/papers/DAFx26_demo_57.pdf",
-  },
-];
+import { publications } from "@/data/publications";
 
 const Publications = () => {
   const { resolvedTheme, setTheme } = useTheme();
@@ -96,13 +49,13 @@ const Publications = () => {
           <ScrollReveal>
             <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 border border-primary/20 rounded-full text-primary text-xs font-mono mb-4">
               <BookOpen size={14} />
-              <span>Research Archive</span>
+              <span>Research</span>
             </div>
             <h1 className="text-4xl md:text-6xl font-mono font-bold mb-4">
-              Selected <span className="gradient-text">Publications</span>
+              <span className="gradient-text">Publications</span> & Talks
             </h1>
             <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto">
-              Research across data engineering, audio technology, digital signal processing, and machine learning for media.
+              Conference papers and talks on spatial audio, audio effects and music perception.
             </p>
           </ScrollReveal>
         </div>
@@ -114,27 +67,25 @@ const Publications = () => {
             {publications.map((publication, index) => (
               <ScrollReveal key={`${publication.title}-${index}`} delay={index * 0.1}>
                 <article
-                  className={`glass-card p-6 hover-lift h-full flex flex-col ${
-                    publication.featured ? "border-primary/40" : "border-border/60"
-                  }`}
+                  className="glass-card p-6 hover-lift h-full flex flex-col border-border/60"
                 >
                   <div className="flex items-start justify-between gap-4 mb-6">
                     <div className="p-3 rounded-lg bg-primary/10 text-primary">
                       <FileText size={23} />
                     </div>
-                    {publication.featured && <span className="tag tag-primary">Featured</span>}
                   </div>
 
                   <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
-                    <CalendarDays size={13} />
+                    <CalendarDays size={13} className="shrink-0" />
                     <span>{publication.year}</span>
                     <span className="text-border">/</span>
                     <span>{publication.venue}</span>
                   </div>
 
-                  <h2 className="font-mono font-bold text-foreground text-lg leading-snug mb-3">
+                  <h2 className="font-mono font-bold text-foreground text-lg leading-snug mb-2">
                     {publication.title}
                   </h2>
+                  <p className="text-sm text-foreground/80 mb-3">{publication.authors}</p>
                   <p className="text-sm text-muted-foreground leading-relaxed flex-1">
                     {publication.abstract}
                   </p>
@@ -147,7 +98,7 @@ const Publications = () => {
                     ))}
                   </div>
 
-                  {(publication.doiUrl || publication.pdfUrl || publication.sourceUrl) && (
+                  {(publication.doiUrl || publication.pdfUrl || publication.sourceUrl || publication.codeUrl) && (
                     <div className="flex items-center gap-4 pt-4 mt-4 border-t border-border/40">
                       {publication.pdfUrl && (
                         <a href={publication.pdfUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-primary hover:text-foreground transition-colors">
@@ -166,7 +117,17 @@ const Publications = () => {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 text-sm text-primary hover:text-foreground transition-colors"
                         >
-                          <ExternalLink size={15} /> Source
+                          <ExternalLink size={15} /> Publisher
+                        </a>
+                      )}
+                      {publication.codeUrl && (
+                        <a
+                          href={publication.codeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-sm text-primary hover:text-foreground transition-colors"
+                        >
+                          <Github size={15} /> Code
                         </a>
                       )}
                     </div>

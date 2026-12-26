@@ -68,14 +68,14 @@ const Canonblade = () => {
               className="text-center"
             >
               <span className="inline-block px-4 py-2 bg-primary/10 border border-primary/20 rounded-full text-primary text-sm font-mono mb-6">
-                Electronic Music Producer
+                Artist & Producer
               </span>
               <h1 className="text-5xl md:text-7xl font-mono font-bold mb-6">
                 <span className="gradient-text">Canonblade</span>
               </h1>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                Blending electronic soundscapes with cutting-edge audio engineering.
-                Exploring the intersection of technology and music.
+                Original electronic music and soundtracks. Featured in Geometry Dash, and nominated for
+                Best Soundtrack at The Horror Game Awards 2026 for the game Captured 2.
               </p>
             </motion.div>
           </ScrollReveal>

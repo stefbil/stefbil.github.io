@@ -116,8 +116,8 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          MSc student in Sound and Music Computing at Aalborg University Copenhagen, writing my thesis in the AI department at
-          Bang &amp; Olufsen. I build real-time audio systems for spatial rendering and adaptive processing, and test them with listening experiments.
+          MSc student in Sound and Music Computing at Aalborg University Copenhagen, writing my thesis on AI audio assistants at
+          Bang &amp; Olufsen. I build real-time systems for spatial and adaptive audio, and test them with listening experiments.
         </motion.p>
 
         <motion.div

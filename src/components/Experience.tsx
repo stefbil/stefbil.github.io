@@ -3,64 +3,79 @@ import ScrollReveal from "./ScrollReveal";
 
 const experiences = [
   {
-    title: "MSc Thesis Researcher - AI Department",
-    company: "Bang & Olufsen",
-    period: "2026 – May 2027",
+    title: "Master's Thesis Researcher, AI Department",
+    company: "Bang & Olufsen, Copenhagen",
+    period: "Sep 2026 – Present",
     description: [
-      "Master's thesis and internship in the AI department",
+      "Researching how an AI audio assistant can translate natural-language listening requests into loudspeaker settings",
       "Presented internally on spatial audio listening experiences through loudspeaker engineering",
     ],
     type: "primary",
   },
   {
-    title: "Software Engineer - ML/AI Engineer",
-    company: "Center for Research and Technology Hellas (CERTH)",
-    period: "Dec 2022 – Dec 2023",
+    title: "Member, Sound and Music Computing Research Group",
+    company: "Aalborg University, Copenhagen",
+    period: "Feb 2026 – Present",
     description: [
-      "Engineered Python-based automated data processing pipelines for unstructured datasets",
-      "Developed REST APIs to serve computer vision models for ML applications",
-      "Implemented NLP and Transformer-based architectures for AI research",
-      "Utilized Docker for standardized deployment environments",
+      "Research at the intersection of artificial intelligence, audio signal processing and intelligent audio systems",
+      "Built a real-time renderer that couples five auditory distance cues to one control, roughly halving placement error against a manual mix",
+      "Developed a computational model of perceived tension in EDM build-ups and tested it in a listening study with 14 participants",
+      "Designed an adaptive de-esser that tracks sibilance in real time without FFT processing in the audio path",
     ],
     type: "primary",
   },
   {
-    title: "Research Assistant (unpaid) - Electroacoustics Lab",
-    company: "Aristotle University of Thessaloniki",
-    period: "Jan 2024 – Aug 2025",
+    title: "Acoustics & Studio Commissioning",
+    company: "Electroacoustics Laboratory, Aristotle University of Thessaloniki",
+    period: "Nov 2024 – Mar 2026",
     description: [
-      "Research in the Electroacoustics Laboratory under Prof. George Papanikolaou",
+      "Worked on the new Mousa Hall recording studio at the Thessaloniki Concert Hall",
+      "Prepared equipment proposals and technical setup, and carried out acoustic measurements, treatment and calibration",
+      "Returned on site to commission the studio for its opening in March 2026",
     ],
     type: "secondary",
   },
   {
-    title: "Teaching Assistant",
-    company: "Aristotle University of Thessaloniki",
-    period: "Feb 2025 – July 2025",
+    title: "Teaching Assistant, Music Production Laboratory",
+    company: "School of Music Studies, Aristotle University of Thessaloniki",
+    period: "Feb 2025 – Jul 2025",
     description: [
-      "Delivered lectures for the 'Music Production Laboratory' course",
-      "Developed course materials for sound engineering and AI in media",
+      "Helped deliver a hands-on undergraduate laboratory course for approximately 15 students",
+      "Led studio sessions and guided students through recording, mixing and post-production",
+      "Developed course material on sound engineering techniques",
     ],
     type: "secondary",
   },
   {
-    title: "Sound Engineer - Recording Studio Assistant",
-    company: "Aristotle University of Thessaloniki",
-    period: "2021 – August 2025",
+    title: "Machine Learning Engineer, Research Associate",
+    company: "Centre for Research & Technology Hellas (CERTH)",
+    period: "Dec 2022 – Dec 2023",
     description: [
-      "Assisted in studio recording sessions and equipment management",
-      "Provided technical support for audio production workflows",
+      "Worked on VOXReality, a Horizon Europe research project",
+      "Built a Unity pipeline generating a synthetic vision-language dataset for learning metric spatial relationships between objects",
+      "Designed and deployed a containerized REST API serving transformer-based vision-language models to consortium partners",
+      "Applied distillation and LoRA so the models could run on edge devices",
+    ],
+    type: "primary",
+  },
+  {
+    title: "Assistant, Electroacoustics and Television Systems",
+    company: "Aristotle University of Thessaloniki",
+    period: "Aug 2021 – Jul 2025",
+    description: [
+      "Contributed to the laboratory's research in electroacoustics, acoustics and media systems",
+      "Supported recording, editing, mixing and mastering of university audio and music projects",
     ],
     type: "secondary",
   },
   {
-    title: "Sound Engineer & Artist (Canonblade)",
-    company: "Self-Employed",
+    title: "Sound Engineer, Producer & Sound Designer",
+    company: "Freelance · Canonblade",
     period: "Aug 2012 – Present",
     description: [
-      "Managed digital rights and distribution for 10M+ streams catalog",
-      "Analyzed cross-platform listener data to optimize release strategies",
-      "Reached 10,000+ monthly listeners on Spotify",
+      "Compose, produce, mix and master original music for artists, labels and other clients",
+      "Nominated for Best Soundtrack at The Horror Game Awards 2026 for the game Captured 2",
+      "Reached 10M+ streams as Canonblade, with music featured in Geometry Dash (100M+ downloads)",
     ],
     type: "primary",
   },
@@ -96,13 +111,13 @@ const Experience = () => {
                   <div className="absolute left-4 md:left-1/2 w-3 h-3 rounded-full bg-primary border-4 border-background -translate-x-1/2 mt-6" />
 
                   {/* Content */}
-                  <div className={`flex-1 pl-12 md:pl-0 ${index % 2 === 0 ? "md:pr-12" : "md:pl-12"}`}>
+                  <div className={`flex-1 min-w-0 pl-12 md:pl-0 ${index % 2 === 0 ? "md:pl-8" : "md:pr-8"}`}>
                     <div
                       className={`glass-card p-6 hover-lift ${
                         exp.type === "primary" ? "border-primary/30" : "border-accent/30"
                       }`}
                     >
-                      <div className="flex flex-col md:flex-row items-start justify-between gap-3 md:gap-4 mb-4">
+                      <div className="flex flex-col lg:flex-row items-start justify-between gap-3 lg:gap-4 mb-4">
                         <div>
                           <h3 className="font-mono font-bold text-foreground text-lg">
                             {exp.title}
@@ -111,7 +126,7 @@ const Experience = () => {
                             {exp.company}
                           </p>
                         </div>
-                        <div className="flex items-center gap-1 text-xs text-muted-foreground md:whitespace-nowrap">
+                        <div className="flex items-center gap-1 text-xs text-muted-foreground lg:whitespace-nowrap">
                           <Calendar size={12} />
                           {exp.period}
                         </div>

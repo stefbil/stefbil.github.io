@@ -2,40 +2,64 @@ import ScrollReveal from "./ScrollReveal";
 
 const skillCategories = [
   {
-    title: "Programming & Scripting",
-    skills: ["Python", "C++", "C#", "SQL", "MATLAB", "JavaScript", "TypeScript", "Bash"],
+    title: "Audio & Acoustics",
+    skills: [
+      "JUCE",
+      "Plugin Development",
+      "DSP",
+      "Spatial Audio",
+      "Dolby Atmos",
+      "Psychoacoustics",
+      "Listening-Test Design",
+      "Acoustic Measurement & Calibration",
+      "Room Acoustics",
+      "Recording, Mixing & Mastering",
+      "Max/MSP",
+      "Pro Tools",
+      "Ableton Live",
+    ],
     color: "primary",
   },
   {
-    title: "Data & ML",
+    title: "AI & Machine Learning",
     skills: [
+      "PyTorch",
+      "TensorFlow",
+      "Transformers",
+      "Vision-Language Models",
+      "Supervised Fine-Tuning",
+      "LLM-as-a-Judge Evaluation",
+      "Generative AI",
+      "NLP",
+      "Computer Vision",
+      "MLOps",
+      "Data Analysis",
+      "scikit-learn",
       "Pandas",
       "NumPy",
-      "Scikit-Learn",
-      "TensorFlow",
-      "PyTorch",
-      "Transformers",
-      "Computer Vision",
-      "NLP",
     ],
     color: "accent",
   },
   {
-    title: "Engineering & DevOps",
-    skills: ["Docker", "Git", "REST APIs", "CI/CD", "MongoDB", "MySQL", "Firebase", "AWS"],
+    title: "Programming",
+    skills: ["Python", "C++", "C#", "MATLAB", "SQL", "JavaScript", "TypeScript", "Bash"],
     color: "primary",
   },
   {
-    title: "Audio & Creative",
+    title: "Software & Tools",
     skills: [
-      "JUCE",
-      "Max/MSP",
-      "ProTools",
-      "Ableton",
-      "Dolby Atmos",
-      "DSP",
-      "Blender",
+      "FastAPI",
+      "REST APIs",
+      "Docker",
+      "Git",
+      "CI/CD",
+      "AWS",
+      "MongoDB",
+      "MySQL",
+      "Firebase",
+      "Unity",
       "Unreal Engine",
+      "Blender",
     ],
     color: "accent",
   },
@@ -102,6 +126,8 @@ const Skills = () => {
                 </div>
               ))}
             </div>
+            <h3 className="font-mono font-bold text-foreground mt-8 mb-2">Languages</h3>
+            <p className="text-sm text-muted-foreground">Greek (native) · English (full professional proficiency)</p>
           </div>
         </ScrollReveal>
       </div>

@@ -25,7 +25,7 @@ const Projects = () => {
                 Featured <span className="gradient-text">Projects</span>
               </h2>
               <p className="text-muted-foreground text-sm max-w-md">
-                A selection of highlighted works spanning data engineering, audio software, and machine learning.
+                Audio plugins, perception research and machine learning tools, most with source code on GitHub.
               </p>
             </div>
 

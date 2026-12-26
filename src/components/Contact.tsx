@@ -16,8 +16,8 @@ const Contact = () => {
 
           <ScrollReveal delay={0.1}>
             <p className="text-muted-foreground mb-8">
-              I'm always open to discussing new opportunities, collaborations, or just 
-              having a conversation. In any case, just drop me a message.
+              I'm open to research collaborations, new opportunities and conversations about audio.
+              Email is the best way to reach me.
             </p>
           </ScrollReveal>
 
