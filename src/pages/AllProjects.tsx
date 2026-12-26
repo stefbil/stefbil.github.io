@@ -416,7 +416,7 @@ const AllProjects = () => {
 
       {/* Footer */}
       <footer className="py-8 border-t border-border/50">
-        <div className="section-container flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-muted-foreground text-sm font-mono">
+        <div className="section-container flex flex-col items-center gap-3 text-center text-muted-foreground text-sm font-mono">
           <p>© {new Date().getFullYear()} Stefanos Biliousis. All rights reserved.</p>
           <Link to="/" className="text-primary hover:underline text-xs">
             Back to Home ↑

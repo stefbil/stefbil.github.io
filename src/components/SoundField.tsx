@@ -1,13 +1,14 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Hero background: a small simulated sound field.
+ * Page background: a small simulated sound field, fixed behind the content.
  *
  * The 2D wave equation runs on a coarse grid and is drawn as a lattice of dots.
  * The pointer is a tone source that is only audible while it moves, so fast
  * movements show the Doppler effect. Teal is positive pressure, purple negative.
  *
- * The loop sleeps when the field is silent, off screen or in a hidden tab.
+ * It is brightest in the hero and calmer behind the sections below. The loop
+ * sleeps when the field is silent or the tab is hidden.
  */
 
 const CELL = 14; // px between simulation points
@@ -23,6 +24,8 @@ const SILENCE = 0.004;
 
 const LEVELS = 12;
 const REST_LEVELS = 5;
+
+const CALM = 0.45; // visibility below the hero, relative to the hero
 
 /** Overall visibility per theme: resting dots and wave crests. */
 const STRENGTH = {
@@ -42,8 +45,6 @@ const SoundField = () => {
 
     let width = 0;
     let height = 0;
-    let left = 0;
-    let top = 0;
     let cols = 0;
     let rows = 0;
     let prev = new Float32Array(0);
@@ -64,7 +65,7 @@ const SoundField = () => {
     let frame = 0;
     let last = 0;
     let debt = 0;
-    let onScreen = true;
+    let redraw = 0;
 
     const readTheme = () => {
       const root = document.documentElement;
@@ -78,10 +79,23 @@ const SoundField = () => {
       strength = root.classList.contains("dark") ? STRENGTH.dark : STRENGTH.light;
     };
 
+    /** Quieter behind the hero text, and calmer overall once it has scrolled away. */
+    const updateWeights = () => {
+      const scroll = window.scrollY;
+      const hero = Math.max(0, 1 - scroll / (height * 0.8));
+      const level = CALM + (1 - CALM) * hero;
+      const spread = Math.min(width * 0.5, 460);
+      for (let d = 0; d < dots.length; d++) {
+        const col = dots[d] % cols;
+        const row = (dots[d] - col) / cols;
+        const px = ((col - 1) * CELL - width / 2) / spread;
+        const py = ((row - 1) * CELL + scroll - height * 0.43) / 230;
+        weight[d] = level * (1 - 0.7 * Math.exp(-(px * px + py * py) * 1.3));
+      }
+    };
+
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      left = rect.left + window.scrollX;
-      top = rect.top + window.scrollY;
       if (rect.width === width && rect.height === height) return;
       width = rect.width;
       height = rect.height;
@@ -100,7 +114,6 @@ const SoundField = () => {
       loss = new Float32Array(size);
 
       const dotIndex: number[] = [];
-      const dotWeight: number[] = [];
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
           const i = y * cols + x;
@@ -109,17 +122,12 @@ const SoundField = () => {
           loss[i] = (DAMPING + 14 * sponge * sponge) * STEP * 0.5;
 
           if (edge < 1 || x % STRIDE !== 1 || y % STRIDE !== 1) continue;
-          // Quieter behind the text, fading out towards the bottom.
-          const px = ((x - 1) * CELL - width / 2) / Math.min(width * 0.5, 460);
-          const py = ((y - 1) * CELL - height * 0.43) / 230;
-          const nearText = Math.exp(-(px * px + py * py) * 1.3);
-          const fade = Math.min(1, Math.max(0, (height - (y - 1) * CELL) / (height * 0.3)));
           dotIndex.push(i);
-          dotWeight.push((1 - 0.7 * nearText) * fade);
         }
       }
       dots = Int32Array.from(dotIndex);
-      weight = Float32Array.from(dotWeight);
+      weight = new Float32Array(dots.length);
+      updateWeights();
       const bucketCount = LEVELS * 2 + REST_LEVELS;
       buckets = Array.from({ length: bucketCount }, () => new Int32Array(dots.length));
       counts = new Int32Array(bucketCount);
@@ -244,7 +252,7 @@ const SoundField = () => {
     };
 
     const wake = () => {
-      if (frame || !onScreen || document.hidden || motionQuery.matches) return;
+      if (frame || document.hidden || motionQuery.matches) return;
       last = performance.now();
       debt = 0;
       frame = requestAnimationFrame(loop);
@@ -257,21 +265,30 @@ const SoundField = () => {
 
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType === "touch") return; // touch scrolls the page
-      pointer.x = event.pageX - left;
-      pointer.y = event.pageY - top;
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
       if (!pointer.active) {
         pointer.active = true;
         pointer.sx = pointer.x;
         pointer.sy = pointer.y;
       }
-      if (pointer.y < height) wake();
+      wake();
     };
 
-    const onPointerDown = (event: PointerEvent) => {
-      const y = event.pageY - top;
-      if (y > height || motionQuery.matches) return;
-      excite(event.pageX - left, y, 0.9);
+    // "click" rather than "pointerdown", so swiping to scroll stays silent.
+    const onClick = (event: MouseEvent) => {
+      if (event.detail === 0 || motionQuery.matches) return; // keyboard activation
+      excite(event.clientX, event.clientY, 0.9);
       wake();
+    };
+
+    const onScroll = () => {
+      if (redraw) return;
+      redraw = requestAnimationFrame(() => {
+        redraw = 0;
+        updateWeights();
+        if (!frame) draw(1);
+      });
     };
 
     const onPointerLeave = () => {
@@ -303,15 +320,9 @@ const SoundField = () => {
     });
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
-    const screenObserver = new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
-      if (onScreen) wake();
-      else sleep();
-    });
-    screenObserver.observe(canvas);
-
     window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerdown", onPointerDown, { passive: true });
+    window.addEventListener("click", onClick);
+    window.addEventListener("scroll", onScroll, { passive: true });
     document.documentElement.addEventListener("pointerleave", onPointerLeave);
     document.addEventListener("visibilitychange", onVisibility);
     motionQuery.addEventListener("change", onMotionChange);
@@ -320,16 +331,20 @@ const SoundField = () => {
       sleep();
       resizeObserver.disconnect();
       themeObserver.disconnect();
-      screenObserver.disconnect();
+      cancelAnimationFrame(redraw);
       window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("click", onClick);
+      window.removeEventListener("scroll", onScroll);
       document.documentElement.removeEventListener("pointerleave", onPointerLeave);
       document.removeEventListener("visibilitychange", onVisibility);
       motionQuery.removeEventListener("change", onMotionChange);
     };
   }, []);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none" />;
+  // lvh keeps the size stable while mobile browser bars slide in and out.
+  return (
+    <canvas ref={canvasRef} aria-hidden="true" className="fixed left-0 top-0 -z-10 w-full h-lvh pointer-events-none" />
+  );
 };
 
 export default SoundField;

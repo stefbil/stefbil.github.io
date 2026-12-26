@@ -152,6 +152,11 @@
     @apply bg-card/60 backdrop-blur-xl border border-border/50 rounded-xl;
   }
 
+  /* Solid cards keep text clear of the moving background, and avoid re-blurring it every frame. */
+  .sound-field-page .glass-card {
+    @apply bg-card/90 backdrop-blur-none;
+  }
+
   .glow-primary {
     box-shadow: var(--glow-primary);
   }

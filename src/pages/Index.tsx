@@ -9,11 +9,13 @@ import Skills from "@/components/Skills";
 import Recognition from "@/components/Recognition";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import SoundField from "@/components/SoundField";
 import SocialRail from "@/components/SocialRail";
 
 const Index = () => {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="sound-field-page relative isolate min-h-screen bg-background">
+      <SoundField />
       <Header />
       <SocialRail />
       <Hero />

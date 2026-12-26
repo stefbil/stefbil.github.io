@@ -1,13 +1,12 @@
 import { MapPin, ArrowDown } from "lucide-react";
 import { motion } from "framer-motion";
-import SoundField from "./SoundField";
 import { socialLinks, linkTarget } from "@/data/socials";
 
 const Hero = () => {
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden pb-40">
       {/* Background Effects */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-card" />
+      <div className="absolute inset-0 -z-20 bg-gradient-to-b from-background via-background to-card" />
       <motion.div
         className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl"
         animate={{
@@ -34,9 +33,6 @@ const Hero = () => {
         }}
       />
       
-      {/* Sound field that responds to the pointer */}
-      <SoundField />
-
       {/* Audio Waveform Decoration */}
       <div className="absolute left-8 top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-1">
         {[...Array(12)].map((_, i) => (
